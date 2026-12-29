@@ -1,5 +1,5 @@
 // Pipeline Arcade Bulb — boost-x-daily-20261228-2000 entry.
-// Validates the declared quote posts and mirrors POSTS.json to output.
+// Validates the declared quote posts, then mirrors POSTS.json to output.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,4 +22,4 @@ for (const p of posts) {
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? process.argv[2] ?? ".";
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "POSTS.json"), JSON.stringify({ posts }, null, 2) + "\n");
-console.log(`validated and mirrored ${posts.length} quote posts to ${out}`);
+console.log(`validated ${posts.length} quote posts; mirrored to ${out}`);
