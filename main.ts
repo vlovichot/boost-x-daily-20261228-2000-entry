@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+const ENTRY_LABEL = "boost-x-daily-20261228-2000";
 const here = dirname(fileURLToPath(import.meta.url));
 const parsed = JSON.parse(readFileSync(join(here, "POSTS.json"), "utf8")) as {
   posts?: unknown;
@@ -22,4 +23,4 @@ for (const p of posts) {
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? process.argv[2] ?? ".";
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, "POSTS.json"), JSON.stringify({ posts }, null, 2) + "\n");
-console.log(`validated ${posts.length} quote posts; mirrored to ${out}`);
+console.log(`[${ENTRY_LABEL}] validated ${posts.length} quote posts; mirrored to ${out}`);
